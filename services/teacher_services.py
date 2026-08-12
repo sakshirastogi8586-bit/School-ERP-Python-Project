@@ -4,8 +4,8 @@ class TeacherService:
     def addteacher(self,teacher):
         Database.add_teacher(teacher)
 
-    def removestudent(self,id):
-            teacher = self.searchstudent(id)
+    def removeteacher(self,id):
+            teacher = self.searchteacher(id)
             if teacher is not None :
                 Database.remove_teacher(teacher)        
     
