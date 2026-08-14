@@ -2,7 +2,7 @@ from data.database import Database
 
 class CourseService:
     def addcourse(self,course):
-        Database.add_course(course)
+        Database.add_course(course) 
 
     def removecourse(self,id):
             course = self.searchcourse(id)

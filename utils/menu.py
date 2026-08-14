@@ -2,8 +2,10 @@
 from services.student_services import StudentService 
 from services.teacher_services import TeacherService
 from services.course_services import CourseService
-# from services.attendance_services import AttendanceService
-# from services.fee_services import FeeService
+from services.attendance_services import AttendanceService
+from services.fee_services import FeeService
+from services.result_services import ResultService
+from services.report_services import ReportService 
 
 
 class Menu:
@@ -157,7 +159,7 @@ class Menu:
                     case _:
                         print("Invalid Choice") 
     def results_menu(self):
-        # r = ResultService()
+        r = ResultService()
         while True:
             print("===== Results Management ======")
             print("1. Add Marks")
@@ -181,7 +183,7 @@ class Menu:
                     print("Invalid Choice")
 
     def reports_menu(self):
-        # re = ReportService()
+        re = ReportService()
         while True:
             print("===== Reports Management =======")
             print("1. Total Students")
@@ -191,7 +193,20 @@ class Menu:
             print("5. Show Display")
             print("6. Back")
             choice = int(input("Enter Choice: "))
-            # match choice:
-            #     case 1:
-            #         re.totalstudent
+            match choice:
+                case 1:
+                    re.totalstudent()
+                case 2:
+                    re.averageattendance()
+                case 3:
+                    re.topperstudent()
+                case 4:
+                    re.feepending()
+                case 5:
+                    re.showdisplay()
+                case 6:
+                    break
+                case _:
+                    print("Invalid Choice") 
+
 

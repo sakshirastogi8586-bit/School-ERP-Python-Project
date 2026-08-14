@@ -2,7 +2,10 @@ class Database:
     __students=[]
     __teachers=[]
     __courses=[] 
-
+    __attendance=[]
+    __fee=[]
+    __result=[]
+    __report=[]
 
     @classmethod
     def get_students(cls):
