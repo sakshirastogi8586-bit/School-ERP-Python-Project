@@ -18,4 +18,7 @@ class TeacherService:
     def show_display(self):
         for teacher in Database.get_teacher():
             teacher.display_details()
+
+    def show_teacher_salary(self):
+        print("teacher salaaaaryaaaa")
     
