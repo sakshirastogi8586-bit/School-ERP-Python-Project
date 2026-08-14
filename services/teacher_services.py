@@ -20,5 +20,5 @@ class TeacherService:
             teacher.display_details()
 
     def show_teacher_salary(self):
-        print("teacher salaaaaryaaaa")
+        print("new teacher salary")
     
