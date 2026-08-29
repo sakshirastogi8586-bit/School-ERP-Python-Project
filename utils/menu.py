@@ -3,9 +3,14 @@ from services.student_services import StudentService
 from services.teacher_services import TeacherService
 from services.course_services import CourseService
 from services.attendance_services import AttendanceService
-from services.fee_services import FeeService
-from services.result_services import ResultService
-from services.report_services import ReportService 
+from services.fee_services import FeeServices
+from services.result_services import ResultServices
+
+from models.students import Student 
+from models.teacher import Teacher 
+from models.attendance import Attendance
+from models.courses import Course
+from models.fees import Fees
 
 
 class Menu:
@@ -14,10 +19,10 @@ class Menu:
             print("========== School ERP ========")
             print("1. Students Management")
             print("2. Teacher Management")
-            print("3. Attendance")
-            print("4. Fees")
-            print("5. Results") 
-            print("6. Reports")
+            print("3. Course Management")
+            print("4. Attendance")
+            print("5. Fees")
+            print("6. Results") 
             print("7. Exits") 
 
             choice=int(input("Enter Your Choice : "))
@@ -27,13 +32,13 @@ class Menu:
                 case 2:
                     self.teacher_menu()
                 case 3:
-                    self.attendance_menu()
+                    self.course_menu()
                 case 4:
-                    self.fees_menu()
+                    self.attendance_menu()
                 case 5:
-                    self.results_menu() 
+                    self.fees_menu()
                 case 6:
-                    self.reports_menu()
+                    self.results_menu()                    
                 case 7:
                     print("Thank you For Visit !")
                 case _:
@@ -41,11 +46,12 @@ class Menu:
         
     def students_menu(self):
         s = StudentService() 
+        c = CourseService()
         while True:
             print("======= Students Management =========")
             print("1. Add Student")
-            print("2. Update Student")
-            print("3. Remove Student")
+            print("2. Remove Student")
+            print("3. Assign Course")
             print("4. Search Student")
             print("5. Display") 
             print("6. Back")        
@@ -53,14 +59,38 @@ class Menu:
 
             match choice:
                 case 1:
-                    s.addstudent()
+                    print("===== Add Students =======")
+                    id = int(input("Enter your ID :"))
+                    name = input("Enter your Name :")
+                    age = int(input("Enter Your Age :")) 
+                    studentt = Student(id,name,age) 
+                    s.addstudent(studentt)                    
                 case 2:
-                    s.updatestudent()
+                    print("===== Remove Students =========")
+                    id = int(input("Enter Your ID :"))
+                    s.removestudent(id)
                 case 3:
-                    s.removestudent()
+                    print("======== Assign Courses ==========")
+                    student_ID = int(input("Enter student id :"))
+                    course_ID = int(input("Enter course id :"))
+                    stu = s.searchstudent(student_ID)
+                    coursee = c.searchcourse(course_ID)
+
+                    if stu is not None and coursee is not None:
+                        s.assign_course(stu,coursee)
+                    else:
+                        print("Student or Course not found.")
+
                 case 4:
-                    s.searchstudent()
+                    print("==== Search students =======")
+                    id = int(input("Enter Your ID :"))
+                    stu = s.searchstudent(id)
+                    if stu is None:
+                        print("This Student Id doesn't exit.")
+                    else:
+                        s.show_display(stu)
                 case 5:
+                    print("========= Display ============")
                     s.show_display()
                 case 6:
                     break
@@ -71,24 +101,46 @@ class Menu:
 
     def teacher_menu(self): 
         t = TeacherService()
+        c = CourseService()
+
         while True:
             print("======= Teachers Management =========")
             print("1. Add Teacher")
             print("2. Remove Teacher")
-            print("3. Search Student")
-            print("4. Assign Course")
+            print("3. Assign Course")
+            print("4. Search Student")
             print("5. Display")
             print("6. Back")        
             choice = int(input("Enter Choice: "))
             match choice:
                 case 1:
-                    t.addteacher() 
-                case 2:
-                    t.removeteacher()
+                    id = int(input("Enter Your ID :"))
+                    name = input("Enter Your Name :")
+                    age = int(input("Enter Your Age :"))
+                    salary = input("Enter Your Salary :")
+                    teacher = Teacher(id,name,age,salary) 
+                    t.addteacher(teacher) 
+                case 2: 
+                    id = int(input("Enter Your ID :"))
+                    t.removeteacher(id)
                 case 3:
-                    t.searchteacher()
+                    teacher_ID = int(input("Enter Teacher id :"))
+                    course_ID = int(input("Enter course id :"))
+                    teacherr = t.searchteacher(teacher_ID) 
+                    coursee = c.searchcourse(course_ID) 
+
+                    if teacherr is not None and coursee is not None:
+                        t.assign_course(teacherr,coursee)
+                    else:
+                        print("Teacher or Course not found.")
+
                 case 4:
-                    t.assigncourse()
+                    id = int(input("Enter Your ID :"))
+                    teacherr = t.searchteacher(id)
+                    if teacherr is None:
+                        print("This Teacher ID doesn't exit.")
+                    else:
+                        t.show_display(teacherr)             
                 case 5:
                     t.show_display()
                 case 6:
@@ -108,12 +160,27 @@ class Menu:
                 choice = int(input("Enter Choice: "))
                 match choice:
                     case 1:
-                        c.addcourse() 
+                        print("===== Add Course ======")
+                        id = int(input("Enter Course ID :"))
+                        course_name = input("Enter Course Name :")
+                        duration = int(input("Enter Duration : "))
+                        fees = int(input("Enter Your Fees :"))
+                        course = Course(id,course_name,duration,fees) 
+                        c.addcourse(course) 
                     case 2:
-                        c.removecourse()
+                        print("====== Remove Course ======")
+                        id = int(input("Enter Student ID :"))
+                        c.removecourse(id) 
                     case 3:
-                        c.searchcourse()
+                        print("====== Search Course =======")
+                        id = int(input("Enter Student ID :"))
+                        course = c.searchcourse(id)
+                        if course is None:
+                            print("This Course ID doesn't exist")
+                        else:
+                            c.show_display(course)   
                     case 4:
+                        print("======== Show Display =========")
                         c.show_display()                        
                     case 5:
                         break
@@ -124,89 +191,67 @@ class Menu:
         a = AttendanceService()
         while True:
             print("====== Attendance Management =======")
-            print("1. Mark Attandance")
-            print("2. Attendance Report")
-            print("3. Back")
+            print("1. Mark Present")
+            print("2. Mark Absent")
+            print("3. Show Details")
+            print("4. Back")
             choice = int(input("Enter Choice: "))
             match choice:
                 case 1:
-                    a.markattendance()
+                    id = int(input("Enter Your ID :"))
+                    attendance = Attendance(id)  
+                    a.mark_present(attendance)
                 case 2:
-                    a.attendancereport()
+                    id = int(input("Enter Your ID :"))
+                    attendance = Attendance(id)  
+                    a.mark_absent(attendance)
                 case 3:
+                    a.show_details()
+                case 4:
                     break
                 case _:
                     print("Invalid Choice")
 
     def fees_menu(self): 
-            f = FeeService()
-            while True:
-                print("======= Fee Management =========")
-                print("1. Pay Fees")
-                print("2. Due Fees")
-                print("3. Fee Report")
-                print("4. Back")        
-                choice = int(input("Enter Choice: "))
-                match choice:
-                    case 1:
-                        f.payfees() 
-                    case 2:
-                        f.duefees()
-                    case 3:
-                        f.show_display()                   
-                    case 4:
-                        break
-                    case _:
-                        print("Invalid Choice") 
-    def results_menu(self):
-        r = ResultService()
+        f = FeeServices()
         while True:
-            print("===== Results Management ======")
-            print("1. Add Marks")
-            print("2. Calculate Percentage")
-            print("3. Grade")
-            print("4. Show Display")
-            print("5. Back")
+            print("======= Fee Management =========")
+            print("1. Pay Fees")
+            print("2. Due Fees")
+            print("3. Show Details")
+            print("4. Back")        
             choice = int(input("Enter Choice: "))
             match choice:
                 case 1:
-                    r.addmarks()
+                    student = input("Enter Your Name :")
+                    amount = int(input("Enter Pay Amount :"))
+                    fee = Fees(student,amount)
+                    f.paycourse_fees(fee) 
                 case 2:
-                    r.calculatepercentage()
+                    f.duecourse_fees()                
                 case 3:
-                    r.grade()
+                    f.show_details()                   
                 case 4:
-                    r.showdisplay()
-                case 5:
-                    break
-                case _:
-                    print("Invalid Choice")
-
-    def reports_menu(self):
-        re = ReportService()
-        while True:
-            print("===== Reports Management =======")
-            print("1. Total Students")
-            print("2. Average Attendance")
-            print("3. Topper Student")
-            print("4. Fee Pending")
-            print("5. Show Display")
-            print("6. Back")
-            choice = int(input("Enter Choice: "))
-            match choice:
-                case 1:
-                    re.totalstudent()
-                case 2:
-                    re.averageattendance()
-                case 3:
-                    re.topperstudent()
-                case 4:
-                    re.feepending()
-                case 5:
-                    re.showdisplay()
-                case 6:
                     break
                 case _:
                     print("Invalid Choice") 
 
+    def results_menu(self):
+        r = ResultServices()
+        while True:
+            print("===== Results Management ======")
+            print("1. Add Marks")
+            print("2. Show Details")
+            print("3. Back")
+            choice = int(input("Enter Choice: "))
+            match choice:
+                case 1:
+                    r.marks_add()
+                case 2:
+                    r.show_details()
+                case 3:
+                    break
+                case _:
+                    print("Invalid Choice")
 
+    

@@ -1,28 +1,32 @@
 class Course:
-    def __init__(self,id,name,duration):
-        self.__id=id
-        self.__name=name
-        self.__duration=duration 
+    def __init__(self,id,course_name,duration,fees):
+        self._id=id
+        self._course_name=course_name 
+        self._duration=duration 
+        self._fees=fees 
 
     def get_id(self):
-        return self.__id
+        return self._id
 
-    def get_name(self):
-        return self.__name
+    def get_course_name(self):
+        return self._course_name
 
     def get_duration(self):
-        return self.__duration
+        return self._duration
 
-    def set_name(self,name):
-        self.__name = name
+    def set_course_name(self,course_name):
+        self._course_name = course_name
 
     def set_duration(self,duration):
-        self.__duration = duration
+        self._duration = duration
+
+    def get_fees(self):
+        return self._fees
 
     def display_details(self):
-            print('ID =',self.__id)
-            print('Name = ',self.__name)
-            print('Duration =',self.__duration)
+            print('ID =',self._id)
+            print('Course_Name = ',self._course_name)
+            print('Duration =',self._duration)
         
         
      
