@@ -15,7 +15,7 @@ class Student(Person):
         return self.__course.copy() 
 
     def set_course(self,course):
-        if course in self.__course
+        if course in self.__course:
             return
         
         self.__course.append(course) 
@@ -23,7 +23,7 @@ class Student(Person):
         if self.__fees is None:
             self.__fees = Fees(course.get_fees())
         else:
-            self.__fees.add_fees(course.get_fee())
+            self.__fees.add_fees(course.get_fees())
 
     def get_totalfees(self):
         total = 0
@@ -33,7 +33,7 @@ class Student(Person):
         return total 
 
     def get_fees(self):
-        return self._fees
+        return self.__fees
 
     def get_result(self):
         return self.__result

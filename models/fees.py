@@ -15,11 +15,11 @@ class Fees:
         return self.totalfees-self.paidfees
 
     def add_fees(self,amount):
-        self.__total_fee += amount 
+        self.totalfees += amount 
 
     def show_details(self):
         print("Total Fees :",self.totalfees)
-        print("Pay Fees :",self.pay_fees())
+        print("Paid Fees :",self.paidfees)
         print("Due Fees :",self.due_fees())
 
 

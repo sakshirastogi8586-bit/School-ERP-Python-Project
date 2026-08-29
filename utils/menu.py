@@ -214,27 +214,26 @@ class Menu:
 
     def fees_menu(self): 
         f = FeeServices()
-        while True:
-            print("======= Fee Management =========")
-            print("1. Pay Fees")
-            print("2. Due Fees")
-            print("3. Show Details")
-            print("4. Back")        
-            choice = int(input("Enter Choice: "))
-            match choice:
-                case 1:
-                    student = input("Enter Your Name :")
-                    amount = int(input("Enter Pay Amount :"))
-                    fee = Fees(student,amount)
-                    f.paycourse_fees(fee) 
-                case 2:
-                    f.duecourse_fees()                
-                case 3:
-                    f.show_details()                   
-                case 4:
-                    break
-                case _:
-                    print("Invalid Choice") 
+        s = StudentService()
+
+        student_ID = int(input("Enter Student ID :"))
+
+        student = s.searchstudent(student_ID)   
+
+        if student is None:
+            print("Student Not Found.")
+            return
+
+        print("1. Pay Fees")
+        print("2. Show Fees Details") 
+
+        choice = input("Enter Your Choice : ") 
+
+        if choice =="1":
+            amount = float(input("Enter Amount : "))
+            f.paycourse_fees(student,amount)   
+        elif choice =="2":
+            f.show_details(student)
 
     def results_menu(self):
         r = ResultServices()
